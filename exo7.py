@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
- 
+
 def pgcd(a, b):
     while b != 0:
         a, b = b, a % b
@@ -24,34 +24,35 @@ def calculer():
             messagebox.showwarning("Attention", "Veuillez choisir entre PPCM et PGCD")
             return
         
-        aff_res.config(text=f"Résultat: {res}")
+        aff_res.config(text=f"Résultat :     {res}")
     
     except ValueError:
-        messagebox.showerror("Erreur")
+        messagebox.showerror("Erreur! Veuillez entrez la valeure de A et B")
 
 fenetre = tk.Tk()
 fenetre.title("Calcul PPCM et PGCD")
 fenetre.geometry("250x250")
 
-tk.Label(fenetre, text="a:").pack(pady=3)
+tk.Label(fenetre, text="Entrez A:").place(x = 30, y = 0)
+
 
 entry_a = tk.Entry(fenetre, width=10)
-entry_a.pack(pady=5)
+entry_a.place(x = 100, y = 0)
 
-tk.Label(fenetre, text="b:").pack(pady=3)
+tk.Label(fenetre, text="Entrez B:").place(x = 30, y = 50)
 
 entry_b = tk.Entry(fenetre, width=10)
-entry_b.pack(pady=5)
+entry_b.place(x = 100, y = 50)
 
-tk.Label(fenetre, text="Choisi entre PPCM et PGCD: ").pack(pady=3)
+tk.Label(fenetre, text="Choisir entre PPCM et PGCD: ").place(x = 50, y = 90)
 
-combo_type = ttk.Combobox(fenetre, values=["PPCM", "PGCD"], width=5)
-combo_type.pack(pady=7)
+combo_type = ttk.Combobox(fenetre, values=["PPCM", "PGCD"], width=7)
+combo_type.place(x = 100, y = 122)
 
 calcul = tk.Button(fenetre, text="Calculer", command=calculer)
-calcul.pack(pady=7)
+calcul.place(x = 100, y = 160)
 
-aff_res = tk.Label(fenetre, text="Résultat: ")
-aff_res.pack(pady=10)
+aff_res = tk.Label(fenetre, text="Résultat :")
+aff_res.place(x = 50, y = 200)
 
 fenetre.mainloop()
